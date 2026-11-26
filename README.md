@@ -1,11 +1,26 @@
-# AI Product Portfolio
+# 郭梦杰 · AI 产品经理实习作品集
 
-这是一个纯静态的 AI 产品经理实习作品集原型，包含：
+在线地址：<https://gjj208722-cmyk.github.io/ai-product-portfolio/>
 
-- 首页：`index.html`
-- 会议行动助手：`work/meeting-agent.html`
-- 经营问数助手：`work/business-qa.html`
-- 差旅报销与预算预警：`work/expense-system.html`
+这是一个纯静态的个人作品集，用来快速展示三个项目的产品判断、方案取舍和完整推演过程。
+
+## 页面结构
+
+- `index.html`：作品集首页，快速浏览三个项目与产品方法
+- `full-portfolio.html`：完整作品集入口，在线打开或下载三份 PDF
+- `work/meeting-agent.html`：会议行动助手案例
+- `work/business-qa.html`：经营问数助手案例
+- `work/expense-system.html`：差旅报销与预算预警案例
+
+## 项目文件
+
+| 项目 | 页数 | PDF |
+| --- | ---: | --- |
+| 会议行动助手 | 12 | `assets/pdf/meeting-agent.pdf` |
+| 经营问数助手 | 8 | `assets/pdf/business-qa.pdf` |
+| 差旅报销与预算预警 | 7 | `assets/pdf/expense-system.pdf` |
+
+三份项目文件共 27 页，网页版负责快速建立判断，PDF 负责保留完整推演过程。
 
 ## 本地预览
 
@@ -15,43 +30,16 @@
 python -m http.server 8080
 ```
 
-然后打开 `http://localhost:8080/`。
+然后打开 <http://localhost:8080/>。
 
-## 上线方式
+## 发布
 
-### 方式一：Netlify Drop（最快）
-
-1. 将 `portfolio` 文件夹压缩为 zip。
-2. 打开 <https://app.netlify.com/drop>。
-3. 把 zip 拖进去。
-4. 得到临时域名后登录认领，并在 Site settings 中修改站点名。
-
-### 方式二：Vercel
-
-在 `portfolio` 目录执行：
+站点通过 GitHub Pages 发布，来源为 `main` 分支根目录。更新内容后提交并推送即可：
 
 ```powershell
-npx vercel
+git add -A
+git commit -m "Update portfolio"
+git push
 ```
 
-按提示登录并把输出目录设为当前目录。
-
-### 方式三：GitHub Pages
-
-将 `portfolio` 内容推送到 GitHub 仓库，开启 Pages，选择主分支根目录。
-
-## 上线前替换
-
-- `index.html` 与三个案例页中的 `hello@example.com`
-- 首页 `about` 区域中的联系方式与技能
-- 会议助手 Demo 地址（如更换部署）
-- 如需简历下载，把 PDF 放到 `assets/` 并增加下载按钮
-- 把页面中的示意截图替换成你的真实截图或补充更多界面
-
-## 建议的简历写法
-
-```text
-作品集：yourname.vercel.app
-```
-
-在 Word 中选中“作品集”文字，使用 `Ctrl+K` 绑定网址。项目 Demo 链接放在对应项目标题下面，不要放完整长 URL。
+页面没有后端依赖，所有资源均使用相对路径，可直接部署到任意静态托管平台。
