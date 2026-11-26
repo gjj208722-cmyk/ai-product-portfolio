@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe7">
+  <meta name="description" content="经营问数助手案例：让区域经理用自然语言完成经营复盘，同时保证每个数字可核对。">
+  <title>经营问数助手｜AI 产品作品集</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html" aria-label="返回作品集首页">
+        <span class="brand-mark">AI</span>
+        <span>郭梦杰</span>
+        <span class="brand-sub">CASE 02</span>
+      </a>
+      <nav class="nav-links" aria-label="案例导航">
+        <a class="back-link" href="../index.html">← 返回作品集</a>
+        <a href="../full-portfolio.html">完整作品集</a>
+        <a class="nav-cta" href="mailto:19556550579@163.com"><span class="dot" aria-hidden="true"></span>联系我</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container">
+        <div class="case-kicker reveal">02 / AI 数据产品 · 经营决策</div>
+        <h1 class="case-title reveal">经营问数助手</h1>
+        <p class="case-lede reveal">让区域经理问得动数据，也信得过答案。产品不是通用聊天机器人，而是一个“看板给上下文、助手给可核对答案”的经营问数入口。</p>
+
+        <div class="case-meta reveal">
+          <div class="case-meta-item"><span>Role</span><strong>独立产品设计 / 开发</strong></div>
+          <div class="case-meta-item"><span>Timeline</span><strong>2026.11</strong></div>
+          <div class="case-meta-item"><span>Focus</span><strong>可信 AI · 语义层 · 经营分析</strong></div>
+          <div class="case-meta-item"><span>Demo</span><a href="#product">查看看板与交互设计 ↓</a></div>
+        </div>
+        <a class="case-pdf-bar reveal" href="../assets/pdf/business-qa.pdf" target="_blank" rel="noopener">
+          <span>完整作品集 PDF · 8 页</span>
+          <strong>在线阅读 / 下载 ↗</strong>
+        </a>
+      </div>
+    </section>
+
+    <div class="container">
+      <figure class="case-visual data reveal">
+        <img src="../assets/business-dashboard.png" width="1440" height="900" alt="经营问数助手看板：销售额趋势、门店销售额、品类表现和 AI 结论">
+        <figcaption>看板承载经营上下文，AI 结论给出问题诊断、主要拖累和建议，并明确指标口径。</figcaption>
+      </figure>
+    </div>
+
+    <div class="container case-layout">
+      <aside class="case-toc" aria-label="本页目录">
+        <div class="case-toc-title">On this page</div>
+        <a href="#context">业务问题</a>
+        <a href="#judgment">关键判断</a>
+        <a href="#product">产品形态</a>
+        <a href="#evaluation">评测与兜底</a>
+        <a href="#reflection">复盘</a>
+      </aside>
+
+      <article class="case-article">
+        <section class="case-section" id="context">
+          <h2>区域经理不缺数据</h2>
+          <p class="lede">他们缺的是一个能快速回答“哪家店最该管、为什么下降、下一步做什么”的决策入口。</p>
+          <p>传统看板能展示趋势，但回答不了追问；通用聊天机器人看起来什么都能问，却无法保证数字和口径正确。区域经理真正的月度复盘，不是“看更多报表”，而是把有限时间用在最需要动作的门店和问题上。</p>
+          <p>因此我把产品范围收敛到三类高频决策，而不是做一个万能问答：先看哪家店异常，再解释主要拖累，最后给出可执行的下一步。</p>
+          <div class="metric-grid">
+            <div class="metric"><span>题级通过</span><strong>19/20</strong><small>95%</small></div>
+            <div class="metric"><span>字段命中</span><strong>156/160</strong><small>97.5%</small></div>
+            <div class="metric"><span>口径完整</span><strong>90%</strong><small>8 项口径要素</small></div>
+            <div class="metric"><span>评测集</span><strong>20×8</strong><small>题 × 字段</small></div>
+          </div>
+        </section>
+
+        <section class="case-section" id="judgment">
+          <h2>三个关键判断</h2>
+          <div class="decision-list">
+            <div class="decision">
+              <div class="decision-index">01</div>
+              <div>
+                <h3>不做“通用问答”，只做复盘问题链</h3>
+                <p>问题越开放，数字越容易失控。产品只围绕区域经理月度复盘的固定问题链设计，明确不替代 BI，也不假装能回答所有经营问题。</p>
+              </div>
+            </div>
+            <div class="decision">
+              <div class="decision-index">02</div>
+              <div>
+                <h3>让模型承担语言层，不承担事实层</h3>
+                <p>数字先在指标层算好，模型只理解问题、选择数据卡并组织表达。它不直接计算数字，也不对数字负责。这是用部分开放能力，换取结果可核对。</p>
+              </div>
+            </div>
+            <div class="decision">
+              <div class="decision-index">03</div>
+              <div>
+                <h3>宁可不答，也不猜</h3>
+                <p>回答必须带指标名、时间、来源和证据；口径不明先追问，缺数据直接说无法判断。归因只给“主要线索＋相关证据＋可能原因”，不把相关性写成因果。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section" id="product">
+          <h2>三层产品结构</h2>
+          <p>产品拆成看板、问数助手和指标知识库三层：看板承载经营上下文，助手承接追问，知识库统一指标定义和归因规则。</p>
+          <div class="callout">
+            <span class="callout-label">Trust architecture</span>
+            <p>看板给上下文 → 助手承接追问 → 数据卡提供事实 → 模型组织表达 → 用户核对证据</p>
+          </div>
+          <p>这套结构牺牲了一部分“什么都能问”的自由度，但换来了更重要的东西：用户知道答案从哪里来，也知道什么时候不该相信它。</p>
+        </section>
+
+        <section class="case-section" id="evaluation">
+          <h2>评测不只看“答对”</h2>
+          <p>评测集由 20 道真实经营问题、每题 8 个字段组成，分别校验结论、数字、口径、时间、来源、归因边界、建议和无编造。最终题级通过 19/20，字段命中 156/160。</p>
+          <table class="data-table">
+            <thead><tr><th>失败类型</th><th>表现</th><th>对应处理</th></tr></thead>
+            <tbody>
+              <tr><td>口径缺失</td><td>回答了数字，但没有说明统计范围</td><td>回答必须带口径栏，缺省则追问</td></tr>
+              <tr><td>召回错误</td><td>选错数据卡或时间范围</td><td>限定可用指标与时间维度，禁止自由拼数</td></tr>
+              <tr><td>表格解析</td><td>源表结构变化导致字段错位</td><td>增加字段校验与失败回退</td></tr>
+              <tr><td>过度归因</td><td>把相关关系写成确定因果</td><td>归因模板只保留线索、证据与可能原因</td></tr>
+            </tbody>
+          </table>
+          <p class="quote">在经营场景里，“不知道”是可接受的答案，“看起来像真的”不是。</p>
+        </section>
+
+        <section class="case-section" id="reflection">
+          <h2>如果再做一次</h2>
+          <p>下一步我不会只优化问答准确率，而会看区域经理是否更快做出动作：从发现问题到定位原因、再到采取行动，时间有没有真正缩短。</p>
+          <p>产品层面会补上异常门店的自动排序、原因到动作的推荐链路，以及用户对答案的采纳率。只有“答案被使用”，才说明这个产品从数据展示走向了经营决策。</p>
+        </section>
+      </article>
+    </div>
+
+    <section class="next-project">
+      <div class="container">
+        <div class="next-label">Next case study</div>
+        <a class="next-link" href="expense-system.html">
+          <h2>差旅报销与预算预警</h2>
+          <span class="circle-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>郭梦杰 · AI Product Portfolio · 2026</span>
+      <a href="../index.html">返回全部作品 ↑</a>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

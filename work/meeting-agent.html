@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe7">
+  <meta name="description" content="会议行动助手案例：用 Agent 工作流、评测集和失败兜底，把会议内容变成可追踪任务。">
+  <title>会议行动助手｜AI 产品作品集</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html" aria-label="返回作品集首页">
+        <span class="brand-mark">AI</span>
+        <span>郭梦杰</span>
+        <span class="brand-sub">CASE 01</span>
+      </a>
+      <nav class="nav-links" aria-label="案例导航">
+        <a class="back-link" href="../index.html">← 返回作品集</a>
+        <a href="../full-portfolio.html">完整作品集</a>
+        <a class="nav-cta" href="mailto:19556550579@163.com"><span class="dot" aria-hidden="true"></span>联系我</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container">
+        <div class="case-kicker reveal">01 / AI Agent · 办公效率</div>
+        <h1 class="case-title reveal">会议行动助手</h1>
+        <p class="case-lede reveal">把会议内容，变成可追踪的任务闭环。不是再做一个摘要工具，而是解决会后责任、期限和状态不可追踪的问题。</p>
+
+        <div class="case-meta reveal">
+          <div class="case-meta-item"><span>Role</span><strong>独立产品设计 / 开发</strong></div>
+          <div class="case-meta-item"><span>Timeline</span><strong>2026.09—2026.10</strong></div>
+          <div class="case-meta-item"><span>Focus</span><strong>Agent · 评测 · 交互</strong></div>
+          <div class="case-meta-item"><span>Demo</span><a href="https://meeting-action-agent-production.up.railway.app/" target="_blank" rel="noopener">打开可运行 Demo ↗</a></div>
+        </div>
+        <a class="case-pdf-bar reveal" href="../assets/pdf/meeting-agent.pdf" target="_blank" rel="noopener">
+          <span>完整作品集 PDF · 12 页</span>
+          <strong>在线阅读 / 下载 ↗</strong>
+        </a>
+      </div>
+    </section>
+
+    <div class="container">
+      <figure class="case-visual reveal">
+        <img src="../assets/meeting-demo.png" width="1440" height="1100" alt="会议行动助手界面：左侧为会议转写，右侧为结构化任务、负责人、截止日期和确认状态">
+        <figcaption>实际产品界面：会议输入、结构化任务、待补字段与人工确认。</figcaption>
+      </figure>
+    </div>
+
+    <div class="container case-layout">
+      <aside class="case-toc" aria-label="本页目录">
+        <div class="case-toc-title">On this page</div>
+        <a href="#context">问题定义</a>
+        <a href="#judgment">关键判断</a>
+        <a href="#product">产品方案</a>
+        <a href="#evaluation">评测与失败</a>
+        <a href="#reflection">复盘</a>
+      </aside>
+
+      <article class="case-article">
+        <section class="case-section" id="context">
+          <h2>问题不是“缺纪要”</h2>
+          <p class="lede">课题组每周多轮组会，真正耗费时间的不是把说话内容整理成段落，而是把一句话变成可执行动作。</p>
+          <p>姓名藏在转写里，截止时间藏在上下文里，负责人藏在讨论中。模型很容易生成一份“看起来完整”的纪要，却把责任、期限和状态都写错。用户最终仍然要在聊天记录和表格之间手工核对。</p>
+          <p>因此我把产品目标从“生成纪要”改为“生成可追踪任务”：每条任务必须有负责人、截止时间、状态和原文依据；不确定的字段允许标记待补，而不是编造。</p>
+          <div class="metric-grid">
+            <div class="metric"><span>整理时间</span><strong>3 min</strong><small>由 20—40 分钟压缩</small></div>
+            <div class="metric"><span>回归样本</span><strong>33+</strong><small>真实会议片段</small></div>
+            <div class="metric"><span>任务召回</span><strong>≥95%</strong><small>按任务条数计</small></div>
+            <div class="metric"><span>P95 时延</span><strong>≤30s</strong><small>端到端</small></div>
+          </div>
+        </section>
+
+        <section class="case-section" id="judgment">
+          <h2>三个关键判断</h2>
+          <div class="decision-list">
+            <div class="decision">
+              <div class="decision-index">01</div>
+              <div>
+                <h3>不做“会议摘要”，做“任务状态”</h3>
+                <p>摘要只是输入，不是终点。产品真正要交付的是可追踪的任务：谁负责、何时完成、现在是什么状态，以及这句话来自哪段原文。</p>
+              </div>
+            </div>
+            <div class="decision">
+              <div class="decision-index">02</div>
+              <div>
+                <h3>Agent 工作流，而不是单次 Prompt</h3>
+                <p>任务抽取、日期归一化、负责人匹配、字段校验和人工确认需要分步完成。批量任务不直接全自动，而是先给候选匹配，再让用户二次确认，优先控制误分派成本。</p>
+              </div>
+            </div>
+            <div class="decision">
+              <div class="decision-index">03</div>
+              <div>
+                <h3>允许“不知道”，比假装知道更重要</h3>
+                <p>相对日期必须用会议日期换算；负责人无法判断时保留“待定”；长会议需要分段抽取。产品宁可暴露一个待补字段，也不让模型用一个错误值把流程推向下一环。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section" id="product">
+          <h2>产品如何运转</h2>
+          <p>输入是会议转写和会议日期，输出是结构化任务、原文依据和可确认状态。产品把“记录—分派—跟进”拆成一条可检查的链路：</p>
+          <div class="callout">
+            <span class="callout-label">Product loop</span>
+            <p>会议文本 → 任务召回 → 负责人匹配 → 日期归一化 → 字段校验 → 用户确认 → 状态跟进</p>
+          </div>
+          <p>界面不强调“AI 生成”，而是把模型的推断和用户的确认分开：黄色字段代表需要人工确认，缺失字段允许留空，所有结论都能回到原文。这样用户不需要相信模型，只需要检查它。</p>
+        </section>
+
+        <section class="case-section" id="evaluation">
+          <h2>用评测集约束幻觉</h2>
+          <p>为了避免“看起来还不错”，我把 33+ 段真实会议做成回归集，按 JSON 合法率、任务召回、日期准确率、幻觉率、P95 时延和成本逐项评估。</p>
+          <table class="data-table">
+            <thead><tr><th>评测维度</th><th>观察</th><th>产品动作</th></tr></thead>
+            <tbody>
+              <tr><td>任务漏抽</td><td>长会议后半段召回下降</td><td>改为分段抽取，再做合并去重</td></tr>
+              <tr><td>负责人误判</td><td>同一句话出现多个姓名</td><td>候选匹配＋二次确认，不直接写死</td></tr>
+              <tr><td>日期错误</td><td>“本周五”“月底前”依赖会议日期</td><td>统一以会议日期为基准做归一化</td></tr>
+              <tr><td>字段缺失</td><td>负责人或截止时间没有明确来源</td><td>保留“待定”，要求用户补充</td></tr>
+            </tbody>
+          </table>
+          <ul class="failure-list">
+            <li><b>迭代方式</b><span>Prompt 从“摘要＋待办”迭代为“先召回、后严审”，加入原文引用、日期基准和缺失字段处理。</span></li>
+            <li><b>最终结果</b><span>任务召回≥95%，P95≤30 秒，整理时间由 20—40 分钟降至约 3 分钟，保留可访问 Demo。</span></li>
+          </ul>
+        </section>
+
+        <section class="case-section" id="reflection">
+          <h2>如果再做一次</h2>
+          <p>下一步我会把“任务是否被完成”接回产品，而不只停留在抽取准确率。真正有价值的产品指标不是模型生成了多少任务，而是用户少漏掉了多少次跟进。</p>
+          <p>具体会补三件事：说话人身份与组织关系、跨会议的任务状态延续、以及用户对 AI 建议的修改率。只有这些数据回来，才能判断这是一个“演示工具”，还是能进入团队工作流的 AI 产品。</p>
+          <p class="quote">AI 产品的可靠性，不是模型永远正确，而是错误发生时，用户能看见、能纠正、能继续完成任务。</p>
+        </section>
+      </article>
+    </div>
+
+    <section class="next-project">
+      <div class="container">
+        <div class="next-label">Next case study</div>
+        <a class="next-link" href="business-qa.html">
+          <h2>经营问数助手</h2>
+          <span class="circle-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>郭梦杰 · AI Product Portfolio · 2026</span>
+      <a href="../index.html">返回全部作品 ↑</a>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

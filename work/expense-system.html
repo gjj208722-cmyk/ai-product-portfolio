@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe7">
+  <meta name="description" content="差旅报销与预算预警系统案例：用权限、规则和测试用例把审批流程做成可验证的产品。">
+  <title>差旅报销与预算预警｜AI 产品作品集</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html" aria-label="返回作品集首页">
+        <span class="brand-mark">AI</span>
+        <span>郭梦杰</span>
+        <span class="brand-sub">CASE 03</span>
+      </a>
+      <nav class="nav-links" aria-label="案例导航">
+        <a class="back-link" href="../index.html">← 返回作品集</a>
+        <a href="../full-portfolio.html">完整作品集</a>
+        <a class="nav-cta" href="mailto:19556550579@163.com"><span class="dot" aria-hidden="true"></span>联系我</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container">
+        <div class="case-kicker reveal">03 / B-end workflow · 产品基本功</div>
+        <h1 class="case-title reveal">差旅报销与预算预警</h1>
+        <p class="case-lede reveal">把审批、权限与预算规则做成可验证的流程。规则不是文档里的说明，而是产品里的约束。</p>
+
+        <div class="case-meta reveal">
+          <div class="case-meta-item"><span>Role</span><strong>独立产品设计 / 搭建</strong></div>
+          <div class="case-meta-item"><span>Timeline</span><strong>2026.10—2026.11</strong></div>
+          <div class="case-meta-item"><span>Focus</span><strong>B 端流程 · 权限 · 规则</strong></div>
+          <div class="case-meta-item"><span>Stack</span><strong>简道云原型</strong></div>
+        </div>
+        <a class="case-pdf-bar reveal" href="../assets/pdf/expense-system.pdf" target="_blank" rel="noopener">
+          <span>完整作品集 PDF · 7 页</span>
+          <strong>在线阅读 / 下载 ↗</strong>
+        </a>
+      </div>
+    </section>
+
+    <div class="container">
+      <figure class="case-visual workflow reveal">
+        <div class="expense-mock" aria-label="差旅报销审批与预算预警界面示意">
+          <div class="expense-topbar"><span>Expense flow / 2026.11</span><span class="expense-badge">财务复核中</span></div>
+          <div class="expense-summary">
+            <div class="expense-tile"><span class="label">申请金额</span><strong>¥ 2,480</strong><em>待复核</em></div>
+            <div class="expense-tile"><span class="label">部门预算占用</span><strong>72%</strong><em>预警</em><div class="expense-progress"><span></span></div></div>
+          </div>
+          <div class="approval-chain">
+            <div class="approval-step done"><span class="status">✓</span>员工提交<small>09:24</small></div>
+            <div class="approval-step done"><span class="status">✓</span>主管审批<small>10:02</small></div>
+            <div class="approval-step current"><span class="status">3</span>财务复核<small>待处理</small></div>
+          </div>
+          <div class="rule-line"><b>规则命中</b><span>发票号唯一校验 · 审批人不可改金额 · 预算口径仅统计已完成单据</span></div>
+        </div>
+        <figcaption>界面示意：两级审批、金额锁定、预算占用与规则命中状态。</figcaption>
+      </figure>
+    </div>
+
+    <div class="container case-layout">
+      <aside class="case-toc" aria-label="本页目录">
+        <div class="case-toc-title">On this page</div>
+        <a href="#context">问题背景</a>
+        <a href="#judgment">关键判断</a>
+        <a href="#product">产品结构</a>
+        <a href="#testing">验证方式</a>
+        <a href="#reflection">复盘</a>
+      </aside>
+
+      <article class="case-article">
+        <section class="case-section" id="context">
+          <h2>小团队的报销问题，往往不是“表单”</h2>
+          <p class="lede">10—50 人的团队并不需要一套庞大的财务系统，但需要一套让审批透明、重复报销可拦、预算可解释的流程。</p>
+          <p>原来的流程里，员工在聊天工具里问进度，主管凭记忆判断预算，财务反复检查发票号；同一张发票可能被重复提交，审批人又可能在流程中直接改金额。表面上是“报销麻烦”，本质上是规则没有被产品化。</p>
+          <div class="metric-grid">
+            <div class="metric"><span>产品模块</span><strong>03</strong><small>申请 / 审批 / 预算</small></div>
+            <div class="metric"><span>字段设计</span><strong>18</strong><small>覆盖关键校验</small></div>
+            <div class="metric"><span>审批层级</span><strong>02</strong><small>员工—主管—财务</small></div>
+            <div class="metric"><span>测试用例</span><strong>12</strong><small>覆盖主流程与异常</small></div>
+          </div>
+        </section>
+
+        <section class="case-section" id="judgment">
+          <h2>四个关键判断</h2>
+          <div class="decision-list">
+            <div class="decision">
+              <div class="decision-index">01</div>
+              <div>
+                <h3>先做“可追溯”，再做“自动化”</h3>
+                <p>审批流必须保留退回、重提和操作记录。不是把线下动作简单搬到线上，而是让每一次退回、修改和审批都有责任边界。</p>
+              </div>
+            </div>
+            <div class="decision">
+              <div class="decision-index">02</div>
+              <div>
+                <h3>权限要细到字段，而不是页面</h3>
+                <p>审批人可以看金额，但不能改金额；财务可以复核，但不能替员工修改明细。字段级权限比页面级权限更接近真实责任划分。</p>
+              </div>
+            </div>
+            <div class="decision">
+              <div class="decision-index">03</div>
+              <div>
+                <h3>预算口径必须唯一</h3>
+                <p>系统统一“仅统计已完成单据”的预算口径，避免申请中、已通过、已完成混在一起，导致部门负责人看到不同的剩余预算。</p>
+              </div>
+            </div>
+            <div class="decision">
+              <div class="decision-index">04</div>
+              <div>
+                <h3>重复发票由系统拦截，不靠人工记忆</h3>
+                <p>发票号唯一校验、重复提交拦截和最终金额锁定，是流程可信的基础。这里优先使用确定性规则，而不是让模型判断。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section" id="product">
+          <h2>三个模块，一条责任链</h2>
+          <p>产品被拆成申请、审批和预算三个模块，但核心不是模块数量，而是把“员工—主管—财务”的责任链写进流程：谁能提交、谁能修改、谁只能查看、什么时候触发预算预警。</p>
+          <div class="callout">
+            <span class="callout-label">Responsibility chain</span>
+            <p>员工提交 → 主管审批 → 财务复核 → 完成归档 → 预算口径更新</p>
+          </div>
+          <p>这也是我在这类系统里坚持的原则：确定性规则负责底线，人工判断负责例外。AI 可以帮助发现异常，但不能替代审批责任。</p>
+        </section>
+
+        <section class="case-section" id="testing">
+          <h2>用测试用例验证规则</h2>
+          <p>我围绕主流程和异常场景写了 12 条测试用例，重点验证权限、退回重提、重复发票、金额锁定和预算口径，而不是只检查页面能否打开。</p>
+          <table class="data-table">
+            <thead><tr><th>验证对象</th><th>关键场景</th><th>预期结果</th></tr></thead>
+            <tbody>
+              <tr><td>审批权限</td><td>审批人尝试修改金额</td><td>金额字段只读</td></tr>
+              <tr><td>重复报销</td><td>重复提交同一发票号</td><td>系统拦截并提示</td></tr>
+              <tr><td>退回重提</td><td>主管退回后员工修改</td><td>保留原记录与新版本</td></tr>
+              <tr><td>预算口径</td><td>申请中与已完成单据并存</td><td>仅已完成计入实际支出</td></tr>
+            </tbody>
+          </table>
+          <p class="quote">好的 B 端产品不是让流程看起来更顺，而是让责任在系统里留得下来。</p>
+        </section>
+
+        <section class="case-section" id="reflection">
+          <h2>如果再加 AI</h2>
+          <p>我会先做异常检测，而不是自动审批：识别重复发票、异常金额、超预算模式和不符合差旅标准的组合，把结果作为财务的辅助线索。</p>
+          <p>但最终审批权仍应留在人手里。因为这类场景的错误成本高、解释要求强，AI 更适合做“发现异常”，不适合做“替人签字”。</p>
+        </section>
+      </article>
+    </div>
+
+    <section class="next-project">
+      <div class="container">
+        <div class="next-label">Back to portfolio</div>
+        <a class="next-link" href="../index.html">
+          <h2>查看全部作品</h2>
+          <span class="circle-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>郭梦杰 · AI Product Portfolio · 2026</span>
+      <a href="../index.html">返回首页 ↑</a>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>
