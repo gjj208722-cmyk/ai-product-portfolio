@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c241c">
+  <title>会议行动助手｜Demo</title>
+  <meta name="description" content="会议行动助手产品演示：从一段会议记录，到可查询、可关单的任务台账。">
+  <meta property="og:title" content="会议行动助手｜Demo">
+  <meta property="og:description" content="从一段会议记录，到可查询、可关单的任务台账。">
+  <meta property="og:type" content="video.other">
+  <meta property="og:image" content="https://gjj208722-cmyk.github.io/ai-product-portfolio/assets/video/meeting-agent-demo-poster.jpg">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #0c241c;
+      --ink: #f4f0e4;
+      --muted: #aabbb0;
+      --line: rgba(244, 240, 228, .18);
+      --accent: #b9e0c8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background:
+        radial-gradient(circle at 82% 8%, rgba(185, 224, 200, .09), transparent 32%),
+        radial-gradient(circle at 4% 88%, rgba(185, 224, 200, .05), transparent 28%),
+        var(--bg);
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 72px));
+      margin: 0 auto;
+      padding: 34px 0 56px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .back {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .back:hover { color: var(--accent); }
+
+    .index {
+      letter-spacing: .12em;
+      white-space: nowrap;
+    }
+
+    .hero { padding: 44px 0 30px; }
+
+    .kicker {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 6vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: clamp(15px, 1.55vw, 19px);
+      line-height: 1.8;
+    }
+
+    .player {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #000;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .34);
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #000;
+    }
+
+    .below {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 20px 2px 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .live {
+      flex: 0 0 auto;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .live:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    .note {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: calc(100% - 36px);
+        padding-top: 22px;
+      }
+
+      .hero { padding-top: 34px; }
+
+      .below {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .player { border-radius: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="back" href="../../">← 返回作品集</a>
+      <span class="index">01 / 会议行动助手</span>
+    </header>
+
+    <section class="hero">
+      <p class="kicker">PRODUCT DEMO · 1 分 47 秒</p>
+      <h1>会议行动助手</h1>
+      <p class="lead">从一段会议记录，到可查询、可关单的任务台账。演示覆盖纪要生成、待办结构化、跨会议台账、对话关单与催办中心。</p>
+    </section>
+
+    <div class="player">
+      <video controls playsinline preload="metadata" poster="../../assets/video/meeting-agent-demo-poster.jpg">
+        <source src="../../assets/video/meeting-agent-demo.mp4" type="video/mp4">
+        你的浏览器不支持内嵌视频，<a href="../../assets/video/meeting-agent-demo.mp4">点此打开视频文件</a>。
+      </video>
+    </div>
+
+    <div class="below">
+      <div class="tags" aria-label="演示内容">
+        <span class="tag">纪要生成</span>
+        <span class="tag">任务台账</span>
+        <span class="tag">对话关单</span>
+        <span class="tag">催办中心</span>
+      </div>
+      <a class="live" href="https://meeting-action-agent-production.up.railway.app/" target="_blank" rel="noopener">在线体验 Demo ↗</a>
+    </div>
+
+    <p class="note">建议全屏观看。视频为真实产品演示；付费 Agent 权限按需开放，公开 Demo 默认使用本地确定性引擎。</p>
+  </main>
+</body>
+</html>
