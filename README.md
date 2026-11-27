@@ -7,8 +7,8 @@
 ## 文件
 
 - `index.html`：作品集主页
-- `assets/pdf/meeting-agent.pdf`：会议行动助手，12 页
-- `assets/pdf/business-qa.pdf`：经营问数助手，8 页
+- `assets/pdf/meeting-agent.pdf`：会议行动助手，24 页（尾部附 PRD）
+- `assets/pdf/business-qa.pdf`：经营问数助手，14 页（尾部附 PRD）
 - `assets/pdf/expense-system.pdf`：差旅报销与预算预警，7 页
 
 ## 本地预览
