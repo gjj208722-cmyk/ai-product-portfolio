@@ -12,6 +12,7 @@
 - `assets/pdf/business-qa.pdf`：经营问数助手，14 页（尾部附 PRD）
 - `assets/pdf/expense-system.pdf`：差旅报销与预算预警，7 页
 - `assets/video/meeting-agent-demo-1080p.mp4`：会议行动助手演示视频（1080p）
+- `assets/video/meeting-agent-demo-720p.mp4`：会议行动助手演示视频（720p，默认播放）
 
 ## 本地预览
 

@@ -150,6 +150,13 @@
       line-height: 1.75;
     }
 
+    .note a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .note a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
     a:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 4px;
@@ -182,15 +189,15 @@
     </header>
 
     <section class="hero">
-      <p class="kicker">PRODUCT DEMO · 1 分 47 秒 · 1080P</p>
+      <p class="kicker">PRODUCT DEMO · 1 分 47 秒 · 720P</p>
       <h1>会议行动助手</h1>
       <p class="lead">从一段会议记录，到可查询、可关单的任务台账。演示覆盖纪要生成、待办结构化、跨会议台账、对话关单与催办中心。</p>
     </section>
 
     <div class="player">
       <video controls playsinline preload="metadata" poster="../../assets/video/meeting-agent-demo-poster.jpg">
-        <source src="../../assets/video/meeting-agent-demo-1080p.mp4" type="video/mp4">
-        你的浏览器不支持内嵌视频，<a href="../../assets/video/meeting-agent-demo-1080p.mp4">点此打开视频文件</a>。
+        <source src="../../assets/video/meeting-agent-demo-720p.mp4" type="video/mp4">
+        你的浏览器不支持内嵌视频，<a href="../../assets/video/meeting-agent-demo-720p.mp4">点此打开视频文件</a>。
       </video>
     </div>
 
@@ -204,7 +211,7 @@
       <a class="live" href="https://meeting-action-agent-production.up.railway.app/" target="_blank" rel="noopener">在线体验 Demo ↗</a>
     </div>
 
-    <p class="note">建议全屏观看。视频为真实产品演示；付费 Agent 权限按需开放，公开 Demo 默认使用本地确定性引擎。</p>
+    <p class="note">建议全屏观看。若网络稳定，可切换到 <a href="../../assets/video/meeting-agent-demo-1080p.mp4">1080P 高清版</a>。视频为真实产品演示；付费 Agent 权限按需开放，公开 Demo 默认使用本地确定性引擎。</p>
   </main>
 </body>
 </html>
