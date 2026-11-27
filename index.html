@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2efe7">
-  <meta name="description" content="郭梦杰的 AI 产品经理实习作品集：会议行动助手、经营问数助手与差旅报销系统，三份完整项目 PDF 共 27 页。">
-  <meta property="og:title" content="郭梦杰｜AI 产品经理实习作品集">
-  <meta property="og:description" content="三份 AI 产品案例，27 页完整推演。关注 Agent、数据智能与可信 AI。">
+  <meta name="theme-color" content="#0c241c">
+  <title>作品集｜郭梦杰</title>
+  <meta name="description" content="不是项目截图的堆叠。每份都从问题判断、方案取舍、评测与失败兜底展开，保留了一个产品从“想清楚”到“做出来”的过程。">
+  <meta property="og:title" content="作品集｜郭梦杰">
+  <meta property="og:description" content="三份 AI 产品案例，27 页完整推演。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gjj208722-cmyk.github.io/ai-product-portfolio/">
   <meta property="og:image" content="https://gjj208722-cmyk.github.io/ai-product-portfolio/assets/og-cover.png">
@@ -14,235 +15,196 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://gjj208722-cmyk.github.io/ai-product-portfolio/">
-  <title>郭梦杰｜AI 产品经理实习作品集</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    :root {
+      --bg: #0c241c;
+      --ink: #f4f0e4;
+      --muted: #aabbb0;
+      --line: rgba(244, 240, 228, .18);
+      --accent: #b9e0c8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(185, 224, 200, .08), transparent 34%),
+        radial-gradient(circle at 8% 88%, rgba(185, 224, 200, .045), transparent 30%);
+    }
+
+    .wrap {
+      position: relative;
+      width: min(1240px, calc(100% - 96px));
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: 72px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(380px, .92fr);
+      gap: 8vw;
+      align-items: center;
+      align-content: center;
+    }
+
+    .intro h1 {
+      margin: 0;
+      font-size: clamp(80px, 13vw, 176px);
+      font-weight: 800;
+      line-height: .88;
+      letter-spacing: -.08em;
+    }
+
+    .intro p {
+      max-width: 640px;
+      margin: 40px 0 0;
+      color: var(--muted);
+      font-size: clamp(16px, 1.45vw, 21px);
+      line-height: 1.9;
+      text-wrap: pretty;
+    }
+
+    .directory {
+      border-top: 1px solid var(--line);
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: 3.4rem minmax(0, 1fr) auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 28px 4px;
+      border-bottom: 1px solid var(--line);
+      color: inherit;
+      text-decoration: none;
+      transition: padding .2s ease, background .2s ease;
+    }
+
+    .project:hover,
+    .project:focus-visible {
+      padding-left: 16px;
+      background: linear-gradient(90deg, rgba(185, 224, 200, .07), transparent);
+      outline: none;
+    }
+
+    .project:focus-visible {
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .num {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: .12em;
+    }
+
+    .name {
+      font-size: clamp(22px, 2.1vw, 30px);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .meta span {
+      display: inline-block;
+      margin-left: 8px;
+      transition: transform .2s ease;
+    }
+
+    .project:hover .meta span,
+    .project:focus-visible .meta span {
+      transform: translate(3px, -3px);
+    }
+
+    @media (max-width: 900px) {
+      .wrap {
+        grid-template-columns: 1fr;
+        gap: 56px;
+        align-items: start;
+        align-content: start;
+        padding: 56px 0;
+      }
+
+      .intro h1 {
+        font-size: clamp(88px, 28vw, 150px);
+      }
+
+      .intro p {
+        margin-top: 28px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .wrap {
+        width: calc(100% - 48px);
+        padding: 40px 0;
+      }
+
+      .project {
+        grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+        gap: .6rem;
+        padding: 22px 2px;
+      }
+
+      .name {
+        font-size: 20px;
+      }
+
+      .meta {
+        font-size: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="portfolio-title">
+      <h1 id="portfolio-title">作品集</h1>
+      <p>不是项目截图的堆叠。每份都从问题判断、方案取舍、评测与失败兜底展开，保留了一个产品从“想清楚”到“做出来”的过程。</p>
+    </section>
 
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="index.html" aria-label="返回首页">
-        <span class="brand-mark">AI</span>
-        <span>郭梦杰</span>
-        <span class="brand-sub">AI PM · PORTFOLIO 2026</span>
+    <nav class="directory" aria-label="项目目录">
+      <a class="project" href="assets/pdf/meeting-agent.pdf" target="_blank" rel="noopener">
+        <span class="num">01</span>
+        <span class="name">会议行动助手</span>
+        <span class="meta">12 页 PDF <span aria-hidden="true">↗</span></span>
       </a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="#work">作品</a>
-        <a href="full-portfolio.html">完整作品集</a>
-        <a href="#approach">方法</a>
-        <a href="#about">关于</a>
-        <a class="nav-cta" href="mailto:19556550579@163.com"><span class="dot" aria-hidden="true"></span>联系我</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow reveal">AI PRODUCT PORTFOLIO · 2026</div>
-          <h1 class="reveal">把模糊需求，<br><span class="accent">做成</span>可验证的<br>AI 产品。</h1>
-          <p class="hero-copy reveal">我关注 AI 产品如何从“能回答”走向“能完成任务”：先判断问题，再选择模型与工作流，用评测、边界和人工兜底控制不确定性。</p>
-          <div class="hero-actions reveal">
-            <a class="button" href="#work">查看三个案例 <span aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="full-portfolio.html">完整作品集 PDF</a>
-          </div>
-        </div>
-
-        <aside class="hero-panel reveal" aria-label="作品集概览">
-          <div class="availability"><span class="dot" aria-hidden="true"></span>Open to AI product internships</div>
-          <div class="hero-facts">
-            <div class="hero-fact"><strong>03</strong><span>完整产品案例</span></div>
-            <div class="hero-fact"><strong>02</strong><span>AI 产品原型</span></div>
-            <div class="hero-fact"><strong>01</strong><span>B 端流程系统</span></div>
-          </div>
-          <p class="hero-note">从用户任务、错误成本与数据闭环出发，判断 AI 该做什么，也判断它不该做什么。</p>
-        </aside>
-      </div>
-    </section>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>AI AGENT <i>✳</i> DATA INTELLIGENCE <i>✳</i> B-END WORKFLOW <i>✳</i> EVALUATION <i>✳</i> HUMAN-IN-THE-LOOP <i>✳</i></span>
-        <span>AI AGENT <i>✳</i> DATA INTELLIGENCE <i>✳</i> B-END WORKFLOW <i>✳</i> EVALUATION <i>✳</i> HUMAN-IN-THE-LOOP <i>✳</i></span>
-      </div>
-    </div>
-
-    <section class="section" id="work">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="section-kicker">Selected work</div>
-            <h2 class="section-title">三个产品，三种判断。</h2>
-          </div>
-          <div class="section-count">Case studies / 01—03</div>
-        </div>
-
-        <a class="project-card featured reveal" href="work/meeting-agent.html" aria-label="查看会议行动助手案例">
-          <div class="project-copy">
-            <div>
-              <div class="project-head">
-                <span class="project-number">01</span>
-                <span class="project-eyebrow">AI Agent / 办公效率</span>
-              </div>
-              <h3 class="project-title">会议行动助手</h3>
-              <p class="project-desc">把会议内容变成可追踪的任务闭环。不是再做一个摘要工具，而是解决会后责任、期限和状态不可追踪的问题。</p>
-              <div class="project-tags">
-                <span class="tag">Agent workflow</span>
-                <span class="tag">评测集</span>
-                <span class="tag">失败兜底</span>
-              </div>
-            </div>
-            <div class="project-footer">
-              <div class="project-metric"><span>20—40min → 3min</span><span>任务召回 ≥95%</span></div>
-              <span class="circle-arrow" aria-hidden="true">↗</span>
-            </div>
-          </div>
-          <div class="project-media">
-            <img src="assets/meeting-demo.png" width="1440" height="1100" alt="会议行动助手界面：会议转写、结构化任务与确认状态" fetchpriority="high">
-          </div>
-        </a>
-
-        <div class="project-grid">
-          <a class="project-card data reveal" href="work/business-qa.html" aria-label="查看经营问数助手案例">
-            <div class="project-copy">
-              <div>
-                <div class="project-head">
-                  <span class="project-number">02</span>
-                  <span class="project-eyebrow">AI 数据产品</span>
-                </div>
-                <h3 class="project-title">经营问数助手</h3>
-                <p class="project-desc">让区域经理问得动数据，也信得过答案。数字预计算，模型只理解意图与组织表达，不直接计算数字。</p>
-                <div class="project-tags">
-                  <span class="tag">Semantic layer</span>
-                  <span class="tag">可信 AI</span>
-                  <span class="tag">经营决策</span>
-                </div>
-              </div>
-              <div class="project-footer">
-                <div class="project-metric"><span>19/20 题通过</span><span>字段 156/160</span></div>
-                <span class="circle-arrow" aria-hidden="true">↗</span>
-              </div>
-            </div>
-            <div class="project-media">
-              <img src="assets/business-dashboard.png" width="1440" height="900" alt="经营问数助手看板：销售趋势、门店表现与 AI 结论" loading="lazy">
-            </div>
-          </a>
-
-          <a class="project-card workflow reveal" href="work/expense-system.html" aria-label="查看差旅报销与预算预警系统案例">
-            <div class="project-copy">
-              <div>
-                <div class="project-head">
-                  <span class="project-number">03</span>
-                  <span class="project-eyebrow">B-end workflow</span>
-                </div>
-                <h3 class="project-title">差旅报销与预算预警</h3>
-                <p class="project-desc">把审批、权限与预算规则做成可验证的流程。规则不是文档里的说明，而是产品里的约束。</p>
-                <div class="project-tags">
-                  <span class="tag">B 端流程</span>
-                  <span class="tag">权限设计</span>
-                  <span class="tag">测试用例</span>
-                </div>
-              </div>
-              <div class="project-footer">
-                <div class="project-metric"><span>3 模块 · 18 字段</span><span>12 条测试用例</span></div>
-                <span class="circle-arrow" aria-hidden="true">↗</span>
-              </div>
-            </div>
-            <div class="project-media">
-              <div class="expense-mock" aria-label="差旅报销审批流界面示意">
-                <div class="expense-topbar"><span>Expense flow</span><span class="expense-badge">待审批</span></div>
-                <div class="expense-summary">
-                  <div class="expense-tile"><span class="label">申请金额</span><strong>¥ 2,480</strong></div>
-                  <div class="expense-tile"><span class="label">预算占用</span><strong>72%</strong><em>预警</em><div class="expense-progress"><span></span></div></div>
-                </div>
-                <div class="approval-chain">
-                  <div class="approval-step done"><span class="status">✓</span>员工提交<small>09:24</small></div>
-                  <div class="approval-step done"><span class="status">✓</span>主管审批<small>10:02</small></div>
-                  <div class="approval-step current"><span class="status">3</span>财务复核<small>待处理</small></div>
-                </div>
-                <div class="rule-line"><b>规则命中</b><span>发票号唯一校验 · 审批人不可改金额 · 预算口径仅统计已完成单据</span></div>
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <a class="pdf-banner reveal" href="full-portfolio.html">
-          <div>
-            <div class="pdf-banner-kicker">Full case files · 27 pages</div>
-            <h3>三份 PDF 作品集，<br>把判断过程看完整。</h3>
-          </div>
-          <div class="pdf-banner-meta">
-            <span>12p + 8p + 7p</span>
-            <span class="circle-arrow" aria-hidden="true">↗</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <section class="approach" id="approach">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="section-kicker">How I work</div>
-            <h2 class="section-title">先把问题做对，<br>再谈 AI 能做什么。</h2>
-          </div>
-          <div class="section-count">Product principles</div>
-        </div>
-        <div class="principles">
-          <article class="principle reveal">
-            <div class="principle-index">01 / FRAME</div>
-            <h3>先判断问题，再选 AI</h3>
-            <p>不是每个问题都需要大模型。先看任务是否高频、错误成本是否可承受、数据能否形成闭环，再决定用 Prompt、Agent、RAG 还是规则。</p>
-          </article>
-          <article class="principle reveal">
-            <div class="principle-index">02 / BOUNDARY</div>
-            <h3>让模型做语言层，不做事实层</h3>
-            <p>能用数据层和规则解决的问题，不交给模型。该拒答时拒答，该追问时追问，把不确定性暴露在用户做决定之前。</p>
-          </article>
-          <article class="principle reveal">
-            <div class="principle-index">03 / EVALUATE</div>
-            <h3>用评测约束不确定性</h3>
-            <p>先定义什么算对，再谈体验。评测集、bad case、人工兜底和失败回流，不是上线后的补丁，而是 AI 产品的一部分。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="about" id="about">
-      <div class="container about-grid">
-        <div class="reveal">
-          <div class="section-kicker">About</div>
-          <h2>从系统视角出发，<br>落到一次具体操作。</h2>
-          <p class="about-copy">城乡规划背景让我习惯先看系统如何运转，再拆到用户的一次具体操作。现在我把这套方法用在 AI 产品上：把模糊需求拆成可验证的流程，把模型的不确定性变成用户可以理解和控制的体验。</p>
-        </div>
-        <aside class="about-card reveal">
-          <h3>郭梦杰 · 联系与合作</h3>
-          <a class="contact-link" href="mailto:19556550579@163.com">19556550579@163.com</a>
-          <ul class="about-list">
-            <li><span>方向</span><b>AI Agent / 数据智能 / 办公效率</b></li>
-            <li><span>工具</span><b>Coze · Codex · Figma · 简道云</b></li>
-            <li><span>荣誉</span><b>“互联网+”安徽省铜奖</b></li>
-            <li><span>状态</span><b>可实习 · 每周 5 天</b></li>
-          </ul>
-        </aside>
-      </div>
-    </section>
+      <a class="project" href="assets/pdf/business-qa.pdf" target="_blank" rel="noopener">
+        <span class="num">02</span>
+        <span class="name">经营问数助手</span>
+        <span class="meta">8 页 PDF <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="project" href="assets/pdf/expense-system.pdf" target="_blank" rel="noopener">
+        <span class="num">03</span>
+        <span class="name">差旅报销与预算预警</span>
+        <span class="meta">7 页 PDF <span aria-hidden="true">↗</span></span>
+      </a>
+    </nav>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-row">
-        <span>AI Product Portfolio · 2026</span>
-        <span>Built with product judgment, not buzzwords.</span>
-        <a href="#main">回到顶部 ↑</a>
-      </div>
-      <div class="footer-note" aria-hidden="true">AI / PM</div>
-    </div>
-  </footer>
-
-  <script src="assets/site.js" defer></script>
 </body>
 </html>
