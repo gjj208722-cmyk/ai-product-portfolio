@@ -195,8 +195,8 @@
     </section>
 
     <div class="player">
-      <video controls playsinline preload="metadata" poster="../../assets/video/meeting-agent-demo-poster.jpg">
-        <source src="../../assets/video/meeting-agent-demo-720p.mp4" type="video/mp4">
+      <video id="demo-video" controls playsinline preload="metadata" poster="../../assets/video/meeting-agent-demo-poster.jpg">
+        <source id="demo-source" src="../../assets/video/meeting-agent-demo-720p.mp4" type="video/mp4">
         你的浏览器不支持内嵌视频，<a href="../../assets/video/meeting-agent-demo-720p.mp4">点此打开视频文件</a>。
       </video>
     </div>
@@ -213,5 +213,13 @@
 
     <p class="note">建议全屏观看。若网络稳定，可切换到 <a href="../../assets/video/meeting-agent-demo-1080p.mp4">1080P 高清版</a>。视频为真实产品演示；付费 Agent 权限按需开放，公开 Demo 默认使用本地确定性引擎。</p>
   </main>
+  <script>
+    if (new URLSearchParams(location.search).get("quality") === "1080") {
+      const video = document.getElementById("demo-video");
+      document.getElementById("demo-source").src = "../../assets/video/meeting-agent-demo-1080p.mp4";
+      document.querySelector(".kicker").textContent = "PRODUCT DEMO · 1 分 47 秒 · 1080P";
+      video.load();
+    }
+  </script>
 </body>
 </html>
